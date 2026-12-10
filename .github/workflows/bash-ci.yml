@@ -1,0 +1,17 @@
+name: Bash Script CI
+on:
+  push:
+    branches: [ main ]
+jobs:
+  ci-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Run Bash Syntax & ShellCheck Linter
+        run: |
+          for f in $(find . -name "*.sh"); do
+            echo "Checking $f..."
+            bash -n "$f"
+            shellcheck "$f"
+          done
